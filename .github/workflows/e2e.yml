@@ -21,7 +21,7 @@ concurrency:
 jobs:
   e2e:
     name: Playwright (chromium)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ticklab-ci]
     timeout-minutes: 15
 
     steps:

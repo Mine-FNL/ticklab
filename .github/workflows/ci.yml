@@ -15,7 +15,7 @@ concurrency:
 jobs:
   build:
     name: lint + typecheck + test + build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ticklab-ci]
     timeout-minutes: 15
 
     steps:
@@ -49,7 +49,7 @@ jobs:
 
   sdk:
     name: SDK build + unit tests
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, ticklab-ci]
     timeout-minutes: 8
 
     steps:
