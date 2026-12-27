@@ -17,8 +17,8 @@ moving parts:
 | Layer | Path | Purpose |
 |-------|------|---------|
 | Math engine | `lib/simulation/`, `lib/analytics/` | Pure functions — V3 in-range math, portfolio composition, risk metrics. Zero I/O. |
-| Data adapters | `lib/data/` | Free public sources (DeFi Llama, Binance OHLC, public RPCs) + optional paid (Covalent GoldRush). |
-| Web surface | `app/`, `components/`, `packages/sdk/` | Next.js app, SDK package, 33 API routes, OpenAPI 3.1 spec. |
+| Data adapters | `lib/data/` | Free public sources (DeFi Llama, CoinGecko, Binance OHLC, public RPCs) + optional paid (Covalent GoldRush). |
+| Web surface | `app/`, `components/`, `packages/sdk/` | Next.js app, SDK package, 17 API routes, OpenAPI 3.1 spec. |
 
 The north-star metric is **median absolute error between the simulator
 and a ground-truth OHLC + daily-fee LP P&L replay across a fixed 30-day
@@ -27,30 +27,31 @@ window**. Current value: **1.55 pp** on 15 V3 pools. See
 
 ## Local setup
 
-Requirements: **Node 20+** and **pnpm 9+** (npm works too, but pnpm is
-what CI uses).
+Requirements: **Node 20+** and **npm** (what CI uses).
 
 ```bash
 git clone https://github.com/Mine-FNL/ticklab.git
 cd ticklab
-pnpm install
-pnpm dev          # http://localhost:3000
+npm install
+npm run dev      # http://localhost:3000
 ```
 
 Verify your install with the test suite — it should be green on first run:
 
 ```bash
-pnpm test                # vitest: 279+ tests
-pnpm typecheck           # tsc --noEmit
-pnpm --filter @ticklab/sdk test   # SDK: 35 tests
+npm test                # vitest: 314 tests
+npm run typecheck       # tsc --noEmit
+cd packages/sdk && npm install && npm test   # SDK: 35 tests
 ```
 
 Playwright E2E is optional and slow — only run it before submitting UI
 changes:
 
 ```bash
-pnpm exec playwright install --with-deps chromium
-pnpm test:e2e            # 7 specs
+cd e2e
+npm install
+npx playwright install chromium
+npm test                 # 8 tests — 7 pass, 1 soft-skips when CoinGecko rate-limits
 ```
 
 ## Engineering standards
@@ -60,11 +61,14 @@ skip these will be sent back for revision:
 
 ### 1. Real data, no mocks
 
-The simulator and validation harness MUST run against real on-chain data.
+The simulator and validation harness MUST run against real market data.
 If you need a new external source, add it to `lib/data/` and wire it
 through the harness — don't stub it. Unit tests may use `vi.fn()` for
-fetch mocks, but the production code paths never fall back to synthetic
-data.
+fetch mocks. The one existing exception is the modelled price path in
+`lib/data/historical.ts`, used when a token has no CoinGecko ID; it is
+flagged in the response as `source: 'defillama+modeled'` and must stay
+flagged. Forward scenario / Monte Carlo simulations are synthetic by
+design.
 
 ### 2. TypeScript strict mode
 
@@ -89,7 +93,7 @@ math, re-run the north-star harness locally and confirm the median
 absolute error stays within 2 pp of the last published number:
 
 ```bash
-pnpm validate:northstar
+npm run validate:northstar
 ```
 
 If the metric regresses, update `NORTH_STAR_REPORT.md` in the same PR
@@ -123,7 +127,7 @@ code comments are fine.
 │   │   ├── validation/       # /validation (north-star results)
 │   │   ├── v4/               # /v4
 │   │   └── ...               # explore, library, liquidity, ...
-│   ├── api/                  # 33 API routes (auto-mounted)
+│   ├── api/                  # 17 API routes (auto-mounted)
 │   └── layout.tsx            # Root layout (Header + AppShell)
 ├── components/               # React components (UI primitives + app)
 ├── lib/
@@ -149,7 +153,7 @@ code comments are fine.
    fix, send two PRs — easier to review, easier to revert.
 3. **Run the full check suite locally before pushing:**
    ```bash
-   pnpm typecheck && pnpm test && pnpm lint
+   npm run typecheck && npm test && npm run lint
    ```
 4. **Reference the issue.** If the PR closes an issue, write
    `Closes #NNN` in the description so the bot auto-links it.
@@ -183,8 +187,8 @@ Maintainers cut releases roughly weekly. Each release:
 1. Bumps `version` in `package.json` and `packages/sdk/package.json`
 2. Adds an `## [x.y.z] — YYYY-MM-DD` section to `CHANGELOG.md` with
    the Keep-a-Changelog grouping (Added / Changed / Fixed / Removed)
-3. Tags `vX.Y.Z` and pushes — GitHub Actions builds + publishes the
-   SDK to npm via OIDC trusted publishing (no manual token).
+3. Tags `vX.Y.Z` and pushes. The SDK is **not** published to npm yet —
+   releasing it is a manual `npm publish` from `packages/sdk`.
 
 ## License
 

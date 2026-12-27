@@ -60,7 +60,7 @@ through GitHub Security Advisories on a case-by-case basis.
   handler that could lead to SSRF, prototype pollution, arbitrary
   file read, or unauthenticated resource use.
 - **Dependency vulnerabilities** with a known exploit and a fix
-  available — we run `pnpm audit` weekly and on every PR.
+  available.
 - **Wallet integration bugs** that cause the wrong transaction to be
   signed, the wrong network to be active, or the user's address to
   be mis-rendered (e.g. checksum bypass leading to a different
@@ -89,8 +89,11 @@ through GitHub Security Advisories on a case-by-case basis.
 
 ## Dependency hygiene
 
-- CI runs `pnpm audit --prod --audit-level=high` on every push.
-- Renovate opens weekly PRs for non-breaking dependency updates.
+- CI installs from `package-lock.json` with `npm ci` on every push, so
+  builds are pinned and reproducible.
+- There is **no automated dependency-audit job and no Renovate config**
+  today — dependency updates are reviewed by hand. Adding one is a
+  welcome PR.
 - Critical patches are merged out-of-band within 24 hours of CVE
   publication.
 

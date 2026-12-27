@@ -1,8 +1,9 @@
 /**
  * Public pricing page — three tiers.
  *
- * Open is the current state of the repo (free, zero config, all 33 API
- * routes, no rate limits). Pro and Institutional are the future hosted
+ * Open is the current state of the repo (free, zero config, all 17 API
+ * routes, per-IP rate limits on the compute routes). Pro and Institutional
+ * are the future hosted
  * tiers; their feature lists are scoped honestly — anything that
  * requires paid data sources, dedicated infra, or custom SLAs is in
  * Pro+; institutional-only features are marked as such.
@@ -40,11 +41,11 @@ const TIERS: Tier[] = [
     price: '$0',
     cadence: 'forever',
     features: [
-      { text: 'Full simulator + risk analytics (33 API routes)', available: true },
+      { text: 'Full simulator + risk analytics (17 API routes)', available: true },
       { text: 'Standalone SDK @ticklab/sdk (ESM, zero deps)', available: true },
       { text: 'OpenAPI 3.1 spec + Prometheus /api/metrics', available: true },
-      { text: 'North-star validation harness (reproducible)', available: true },
-      { text: 'Public data: DeFi Llama, Binance OHLC, public RPCs', available: true },
+      { text: 'North-star validation harness (re-runnable against live data)', available: true },
+      { text: 'Public data: DeFi Llama, CoinGecko, Binance OHLC, public RPCs', available: true },
       { text: 'Community support via GitHub Issues', available: true },
       { text: 'Covalent per-swap overlay (env-gated, free tier)', available: true },
       { text: 'Paid data sources (Coin Metrics, Glassnode)', available: false },
@@ -52,7 +53,7 @@ const TIERS: Tier[] = [
       { text: 'Hosted SLA + uptime guarantee', available: false },
     ],
     cta: { label: 'Get started on GitHub →', href: 'https://github.com/Mine-FNL/ticklab', primary: true },
-    footnote: 'No signup. No credit card. No telemetry. Self-host in 30 seconds.',
+    footnote: 'No signup. No credit card. No telemetry. Self-host with npm install && npm run dev.',
   },
   {
     id: 'pro',

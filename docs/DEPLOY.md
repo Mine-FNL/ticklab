@@ -1,6 +1,6 @@
 # Deployment Guide
 
-Production runbook for **UniV3 Strategy Lab** — Next.js 14 App Router, three
+Production runbook for **Ticklab** — Next.js 14 App Router, three
 supported targets:
 
 1. **Vercel** — zero-config recommended.
@@ -11,7 +11,7 @@ supported targets:
 
 ## 1. Quick start — Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fyour-org%2Fticklab)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMine-FNL%2Fticklab)
 
 ```bash
 npm i -g vercel
@@ -23,7 +23,7 @@ vercel --prod       # promote to production
 security headers (`X-Content-Type-Options`, `X-Frame-Options`) for `/api/*`.
 
 **Custom domain:** Vercel dashboard → Project → **Settings → Domains** →
-add `app.example.com`, then add the printed CNAME at your DNS provider.
+add your domain, then add the printed CNAME at your DNS provider.
 The first deploy succeeds with **no env vars** — public RPCs and DefiLlama
 are used by default; RPC API keys are optional upgrades.
 
@@ -41,7 +41,7 @@ docker run --rm -p 3000:3000 \
 curl -s http://localhost:3000/api/health | jq
 ```
 
-- Final image: `node:20-alpine` + ~30 MB app deps → **~85 MB compressed**.
+- Final image: `node:20-alpine` plus pruned app deps (multi-stage build).
 - Runs as `nextjs` (uid 1001), never root.
 - `HEALTHCHECK` hits `/api/health` every 30s; unhealthy after 3 retries.
 - No required env. Recommended: `BUILD_SHA` (so `/api/health` exposes the commit).

@@ -1,6 +1,6 @@
 # `@ticklab/sdk`
 
-TypeScript SDK for the [ticklab](https://app.example.com) API —
+TypeScript SDK for the [Ticklab](https://univ3-strategy-lab-psi.vercel.app) API —
 backtests, risk analytics, simulations, pool discovery, and V4 hooks.
 
 - Zero runtime dependencies (uses native `fetch`)
@@ -12,8 +12,13 @@ backtests, risk analytics, simulations, pool discovery, and V4 hooks.
 
 ## Install
 
+> **Not published to npm yet** — `npm install @ticklab/sdk` returns 404.
+> Build it from the repo instead:
+
 ```bash
-npm install @ticklab/sdk
+cd packages/sdk
+npm install
+npm run build     # emits dist/ — ESM + CJS + .d.ts
 ```
 
 ## Quick start

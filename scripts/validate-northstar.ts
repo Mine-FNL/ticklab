@@ -11,7 +11,7 @@
  *
  * Data sources (all free, no API keys):
  *   - DeFi Llama: pool discovery + daily volume per pool
- *   - CoinGecko: token OHLC daily high/low/close via /ohlc endpoint
+ *   - Binance: token OHLC daily high/low/close via /api/v3/klines
  *   - Public RPCs: current pool state (tick, liquidity)
  *
  * Usage:
@@ -31,7 +31,7 @@ import {
 } from '../lib/data/covalent';
 
 // ============================================================================
-// Pool selection — 20 V3 pools covering diverse fee tiers, TVL ranges, and
+// Pool selection — 18 V3 pools covering diverse fee tiers, TVL ranges, and
 // token categories on Ethereum mainnet. Addresses hardcoded because DeFi
 // Llama's pool discovery endpoint can change formatting between calls.
 // ============================================================================
