@@ -1,4 +1,4 @@
-# UniV3 Strategy Lab — End-to-End Tests
+# Ticklab — End-to-End Tests
 
 Playwright-based browser tests that exercise the user-facing flows of the
 repo's Next.js application (`/`):
@@ -10,7 +10,7 @@ repo's Next.js application (`/`):
 | Strategy builder    | [`tests/strategy-builder.spec.ts`](./tests/strategy-builder.spec.ts) |
 | Historical backtest | [`tests/backtest-results.spec.ts`](./tests/backtest-results.spec.ts) |
 
-The repo's existing 224 vitest tests cover API contracts and unit math; this
+The repo's existing 314 vitest tests cover API contracts and unit math; this
 suite is the **real-browser** layer that proves the assembled UI actually
 works for a real user.
 

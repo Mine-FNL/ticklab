@@ -8,10 +8,10 @@ override with `TICKLAB_BASE_URL=http://localhost:3000` for local dev.
 
 ```bash
 # From the repo root, with Node 20+:
-pnpm install
-pnpm --filter @ticklab/sdk build
+npm install
 
-# Run any example:
+# Run any example (they import the SDK from packages/sdk/src,
+# because @ticklab/sdk is not published to npm yet):
 npx tsx examples/quickstart.ts
 npx tsx examples/risk-report.ts
 npx tsx examples/v4-hooks.ts

@@ -2,7 +2,7 @@
 #
 # Multi-stage Dockerfile for Next.js standalone output.
 #
-# Final image: ~150 MB on Alpine, runs as non-root, ships only what the
+# Final image: Alpine-based, runs as non-root, ships only what the
 # standalone server needs (no dev deps, no full node_modules, no source).
 #
 # Build:   docker build -t ticklab:latest .

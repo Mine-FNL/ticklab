@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticklab — backtest &amp; risk analytics for Uniswap V3 LP strategies</title>
+<meta name="description" content="Backtest and risk-analyse Uniswap V3 concentrated-liquidity LP strategies against real market data. No API keys, no signup, no paid tier.">
+<meta property="og:title" content="Ticklab">
+<meta property="og:description" content="Backtest and risk-analyse Uniswap V3 LP strategies against real market data — no API keys, no signup.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0f'/%3E%3Cpath d='M9 22V10M23 22V10M9 16h14' stroke='%23ff007a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --panel: #14141b;
+    --panel-2: #1b1b24;
+    --line: #272733;
+    --text: #e8e8ef;
+    --muted: #9a9aae;
+    --pink: #ff007a;
+    --pink-soft: rgba(255, 0, 122, 0.12);
+    --green: #10b981;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -0.01em; text-decoration: none; }
+  .brand svg { display: block; }
+  .nav nav { display: flex; gap: 22px; font-size: 14px; }
+  .nav nav a { color: var(--muted); text-decoration: none; }
+  .nav nav a:hover { color: var(--text); }
+
+  .hero { padding: 84px 0 56px; }
+  .eyebrow {
+    display: inline-block; font-family: var(--mono); font-size: 12px;
+    color: var(--pink); background: var(--pink-soft);
+    border: 1px solid rgba(255, 0, 122, 0.3);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.4vw, 54px);
+    line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px; font-weight: 700;
+  }
+  h1 em { font-style: normal; color: var(--pink); }
+  .lede { font-size: 19px; color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    text-decoration: none; border: 1px solid var(--line); background: var(--panel);
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: #3a3a4c; }
+  .btn.primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .btn.primary:hover { background: #ff2a8f; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 26px; max-width: 68ch; }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+  .stat .num { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; font-family: var(--mono); }
+  .stat .num.pink { color: var(--pink); }
+  .stat .label { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  pre {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 20px; overflow-x: auto; margin: 0;
+    font-family: var(--mono); font-size: 13.5px; line-height: 1.75; color: #d6d6e4;
+  }
+  .codewrap { position: relative; }
+  .copy {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer;
+    font-family: var(--mono);
+  }
+  .copy:hover { color: var(--text); border-color: #3a3a4c; }
+  .cmt { color: #6f6f86; }
+
+  .note {
+    background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--pink);
+    border-radius: 10px; padding: 16px 18px; color: var(--muted); font-size: 14px;
+  }
+  .note strong { color: var(--text); }
+  .note + .note { margin-top: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  td code { font-family: var(--mono); font-size: 12.5px; color: #d6d6e4; }
+  td { color: var(--muted); }
+
+  .links { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .links a {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px; text-decoration: none;
+  }
+  .links a:hover { border-color: #3a3a4c; }
+  .links .t { font-weight: 600; font-size: 14px; }
+  .links .d { color: var(--muted); font-size: 13px; }
+
+  .star {
+    text-align: center; padding: 64px 0 72px; border-top: 1px solid var(--line);
+  }
+  .star h2 { font-size: 28px; }
+  .star p { color: var(--muted); max-width: 52ch; margin: 10px auto 26px; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 13px; }
+  footer .row { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; }
+  @media (max-width: 640px) { .nav nav { gap: 14px; font-size: 13px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#14141b"/>
+        <path d="M9 22V10M23 22V10M9 16h14" stroke="#ff007a" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </svg>
+      Ticklab
+    </a>
+    <nav>
+      <a href="#what">What it does</a>
+      <a href="#start">Quick start</a>
+      <a href="#accuracy">Accuracy</a>
+      <a href="https://github.com/Mine-FNL/ticklab">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">Uniswap V3 · backtest · risk</span>
+    <h1>Know whether your LP strategy <em>actually</em> works.</h1>
+    <p class="lede">
+      Ticklab backtests Uniswap V3 concentrated-liquidity positions against real market
+      data, scores them with institutional risk metrics, and measures how far its own
+      projections land from a ground-truth P&amp;L replay. No API keys, no signup, no paid tier.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://univ3-strategy-lab-psi.vercel.app">Live demo →</a>
+      <a class="btn" href="https://github.com/Mine-FNL/ticklab">★ Star on GitHub</a>
+      <a class="btn" href="#start">Quick start</a>
+    </div>
+  </div>
+
+  <section id="what">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <p class="sub">A simulator and analytics workbench for concentrated-liquidity positions.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Backtest</h3>
+          <p>Point-in / point-out historical simulation with P5 / P50 / P95 bands and a pre-deposit red-flag checklist.</p>
+        </div>
+        <div class="card">
+          <h3>Risk analytics</h3>
+          <p>VaR &amp; CVaR at 95/99, Sharpe, Sortino, Calmar, max drawdown with recovery index, Ulcer, Burke.</p>
+        </div>
+        <div class="card">
+          <h3>Self-validation</h3>
+          <p>A harness replays real pool-days and reports the simulator's own error against ground truth.</p>
+        </div>
+        <div class="card">
+          <h3>Portfolio &amp; V4</h3>
+          <p>Multi-position aggregation with inter-position correlation, plus V4 hook discovery and recommendation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="wrap">
+      <h2>Quick start</h2>
+      <p class="sub">Requires Node 20+. Runs on free public endpoints — DeFi Llama, CoinGecko, Binance, public RPCs.</p>
+      <div class="codewrap">
+        <button class="copy" id="copy" type="button">copy</button>
+<pre id="cmd"><code>git clone https://github.com/Mine-FNL/ticklab.git
+cd ticklab
+npm install
+npm run dev        <span class="cmt"># → http://localhost:3000</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Verified, not asserted</h2>
+      <p class="sub">Numbers below come from running the commands on 2026-12-27 (Node 26.15.1, clean <code>npm ci</code>).</p>
+      <div class="stats">
+        <div class="stat"><div class="num">314</div><div class="label">unit tests passing</div></div>
+        <div class="stat"><div class="num">35</div><div class="label">SDK tests passing</div></div>
+        <div class="stat"><div class="num">17</div><div class="label">API routes</div></div>
+        <div class="stat"><div class="num pink">1.55 pp</div><div class="label">median abs error (2026-09-17 run)</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="accuracy">
+    <div class="wrap">
+      <h2>Accuracy — measured, not claimed</h2>
+      <p class="sub">The published validation run (2026-09-17, 18 pools attempted, 15 scored):</p>
+      <div class="grid" style="margin-bottom:16px">
+        <div class="stat"><div class="num">1.55 pp</div><div class="label">median absolute error</div></div>
+        <div class="stat"><div class="num">3.31 pp</div><div class="label">mean absolute error</div></div>
+        <div class="stat"><div class="num">13.16 pp</div><div class="label">max absolute error</div></div>
+        <div class="stat"><div class="num">0 / 15</div><div class="label">within ±20% relative</div></div>
+      </div>
+      <div class="note">
+        <strong>These figures are a dated measurement, not a standing property.</strong>
+        The harness scores a rolling 30-day window of live data, so re-running it does not
+        reproduce them. A re-run on 2026-12-27 measured 4.22 pp median / 10.94 pp mean /
+        73.15 pp max, with 1 of 15 pools inside ±20% relative error.
+      </div>
+      <div class="note">
+        <strong>Relative error is unsolved.</strong> Closing the gap needs per-swap history
+        (The Graph or Covalent GoldRush). The repo's own north-star target — 80% of
+        pool-days within ±20% — has not been reached.
+      </div>
+      <div class="note">
+        <strong>How much is real data?</strong> The backtest UI always uses real CoinGecko
+        prices and errors out if it cannot fetch them. <code>POST /api/backtests</code>
+        defaults to a synthetic price path — pass <code>useRealData: true</code> for real
+        volume and prices; a token with no CoinGecko ID then falls back to a modelled path,
+        flagged as <code>source: 'defillama+modeled'</code>. Forward scenario and Monte Carlo
+        simulations are synthetic by design.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>API surface</h2>
+      <p class="sub">17 route handlers; 16 described by the OpenAPI 3.1 spec at <code>/api/openapi.json</code>.</p>
+      <table>
+        <thead><tr><th>Route</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /api/health</code></td><td>Liveness + 3 dependency smoke checks</td></tr>
+          <tr><td><code>GET /api/metrics</code></td><td>Prometheus exposition</td></tr>
+          <tr><td><code>POST /api/backtests</code></td><td>Historical backtest with confidence bands + checklist</td></tr>
+          <tr><td><code>POST /api/analytics/risk</code></td><td>Full risk report from any equity curve</td></tr>
+          <tr><td><code>POST /api/simulations</code></td><td>Forward scenario simulator</td></tr>
+          <tr><td><code>GET /api/pools</code></td><td>Pool discovery and details</td></tr>
+          <tr><td><code>GET /api/v4/hooks/recommend</code></td><td>V4 hook discovery + recommendation</td></tr>
+          <tr><td><code>GET /api/wallet/positions</code></td><td>Live position import</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Go deeper</h2>
+      <div class="links">
+        <a href="https://github.com/Mine-FNL/ticklab#readme"><div class="t">README</div><div class="d">Full feature list, stack, deployment</div></a>
+        <a href="https://github.com/Mine-FNL/ticklab/blob/master/NORTH_STAR_REPORT.md"><div class="t">North-star report</div><div class="d">Methodology and gap analysis</div></a>
+        <a href="https://github.com/Mine-FNL/ticklab/blob/master/docs/DEPLOY.md"><div class="t">Deploy guide</div><div class="d">Vercel, Docker, self-hosted</div></a>
+        <a href="https://github.com/Mine-FNL/ticklab/blob/master/docs/PERF.md"><div class="t">Performance</div><div class="d">Latency baseline</div></a>
+        <a href="https://github.com/Mine-FNL/ticklab/tree/master/packages/sdk"><div class="t">TypeScript SDK</div><div class="d">Zero-dependency client</div></a>
+        <a href="https://github.com/Mine-FNL/ticklab/blob/master/CONTRIBUTING.md"><div class="t">Contributing</div><div class="d">Setup and engineering standards</div></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="star">
+      <h2>★ Star this repo</h2>
+      <p>If Ticklab is useful to you, a star is the only way other people find it.</p>
+      <a class="btn primary" href="https://github.com/Mine-FNL/ticklab">★ Star on GitHub</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Ticklab — MIT licensed. Non-custodial analytics; not financial advice.</span>
+    <span><a href="https://github.com/Mine-FNL/ticklab">GitHub</a> · <a href="https://github.com/Mine-FNL/ticklab/blob/master/SECURITY.md">Security</a></span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('copy').addEventListener('click', function () {
+    var text = document.getElementById('cmd').innerText.replace(/^\s*#.*$/gm, '').trim();
+    var btn = this;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = 'copied';
+        setTimeout(function () { btn.textContent = 'copy'; }, 1600);
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
