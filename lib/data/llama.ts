@@ -103,7 +103,8 @@ function mapLlamaPoolToPool(llamaPool: LlamaPool, chainId: number): Pool {
     const feeMatch = feePart.match(/(\d+\.?\d*)%/);
     if (feeMatch) {
       const feePercent = parseFloat(feeMatch[1]);
-      feeTier = Math.round(feePercent * 100); // Convert % to basis points
+      // Uniswap fee tiers are in units of 1e-6: 0.05% -> 500, 1% -> 10000.
+      feeTier = Math.round(feePercent * 10000);
     }
   }
 

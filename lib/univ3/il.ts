@@ -6,7 +6,7 @@
  */
 
 import { ILCalculationParams, ILResult } from '@/types';
-import { tickToPrice, getAmountsForLiquidity, tickToSqrtPriceX96 } from './math';
+import { tickToPrice, getAmountsForLiquidity, getLiquidityForAmounts, tickToSqrtPriceX96 } from './math';
 
 /**
  * Calculate impermanent loss for a concentrated liquidity position
@@ -308,8 +308,6 @@ function calculateLiquidityFromAmounts(
   const amount0BigInt = BigInt(Math.floor(amount0 * 10 ** token0Decimals));
   const amount1BigInt = BigInt(Math.floor(amount1 * 10 ** token1Decimals));
 
-  // Use the math library function
-  const { getLiquidityForAmounts } = require('./math');
   return getLiquidityForAmounts(sqrtCurrent, sqrtLower, sqrtUpper, amount0BigInt, amount1BigInt);
 }
 
@@ -328,8 +326,7 @@ function getAmountsAtPrice(
   const sqrtLower = tickToSqrtPriceX96(Math.floor(Math.log(lowerPrice) / Math.log(1.0001)));
   const sqrtUpper = tickToSqrtPriceX96(Math.floor(Math.log(upperPrice) / Math.log(1.0001)));
 
-  const { getAmountsForLiquidity } = require('./math');
-  const { amount0, amount1 } = getAmountsForLiquidity(liquidity, sqrtPrice, sqrtLower, sqrtUpper);
+  const { amount0, amount1 } = getAmountsForLiquidity(sqrtPrice, sqrtLower, sqrtUpper, liquidity);
 
   return {
     amount0: Number(amount0) / 10 ** token0Decimals,

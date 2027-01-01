@@ -37,10 +37,10 @@ export async function GET(request: NextRequest) {
           const sqrtUpperX96 = tickToSqrtPriceX96(position.tickUpper);
 
           const { amount0, amount1 } = getAmountsForLiquidity(
-            position.liquidity,
             sqrtPriceX96,
             sqrtLowerX96,
-            sqrtUpperX96
+            sqrtUpperX96,
+            position.liquidity
           );
 
           const token0Amount = Number(amount0) / 10 ** position.pool!.token0.decimals;

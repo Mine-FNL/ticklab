@@ -7,6 +7,7 @@
 
 import { PositionEntryParams, PositionEntryResult } from '@/types';
 import {
+  getAmountsForLiquidity,
   getLiquidityForAmounts,
   tickToSqrtPriceX96,
   priceToTick,
@@ -303,8 +304,6 @@ export function calculatePositionValueAtPrice(
   token0Decimals: number,
   token1Decimals: number
 ): number {
-  const { getAmountsForLiquidity, tickToSqrtPriceX96, priceToTick } = require('./math');
-
   const priceTick = priceToTick(price);
   const lowerTick = priceToTick(lowerPrice);
   const upperTick = priceToTick(upperPrice);
@@ -314,10 +313,10 @@ export function calculatePositionValueAtPrice(
   const sqrtPriceBX96 = tickToSqrtPriceX96(upperTick);
 
   const { amount0, amount1 } = getAmountsForLiquidity(
-    liquidity,
     sqrtPriceX96,
     sqrtPriceAX96,
-    sqrtPriceBX96
+    sqrtPriceBX96,
+    liquidity
   );
 
   const amount0Human = Number(amount0) / 10 ** token0Decimals;
@@ -344,8 +343,6 @@ export function calculatePositionComposition(
   token0Decimals: number,
   token1Decimals: number
 ): { token0Amount: number; token1Amount: number; token0Ratio: number } {
-  const { getAmountsForLiquidity, tickToSqrtPriceX96, priceToTick } = require('./math');
-
   const priceTick = priceToTick(price);
   const lowerTick = priceToTick(lowerPrice);
   const upperTick = priceToTick(upperPrice);
@@ -355,10 +352,10 @@ export function calculatePositionComposition(
   const sqrtPriceBX96 = tickToSqrtPriceX96(upperTick);
 
   const { amount0, amount1 } = getAmountsForLiquidity(
-    liquidity,
     sqrtPriceX96,
     sqrtPriceAX96,
-    sqrtPriceBX96
+    sqrtPriceBX96,
+    liquidity
   );
 
   const token0Amount = Number(amount0) / 10 ** token0Decimals;

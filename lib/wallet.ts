@@ -15,7 +15,7 @@ import { mainnet, arbitrum, base, optimism, polygon } from 'viem/chains'
 export const POSITION_MANAGER_ADDRESSES: Record<number, `0x${string}`> = {
   1: '0xC36442b4a4522E871399CD717aBDD847Ab11FE88',     // Ethereum
   42161: '0xC36442b4a4522E871399CD717aBDD847Ab11FE88',  // Arbitrum
-  8453: '0x03a520b32C04BF3bEEf7BEb72e919a822b4CB441',  // Base (corrected)
+  8453: '0x03a520b32C04BF3bEEf7BEb72E919cf822Ed34f1',  // Base
   10: '0xC36442b4a4522E871399CD717aBDD847Ab11FE88',    // Optimism
   137: '0xC36442b4a4522E871399CD717aBDD847Ab11FE88',    // Polygon
 }

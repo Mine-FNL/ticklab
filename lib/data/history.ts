@@ -24,7 +24,7 @@ const historyCache = new Map<string, { data: PricePoint[]; timestamp: number }>(
 const TOKEN_TO_COINGECKO_ID: Record<string, string> = {
   // Ethereum Mainnet
   '0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2': 'weth',
-  '0xa0b86a33e6441e0a421e56e4773c3c4b0db7e5b0': 'usd-coin', // USDC
+  '0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48': 'usd-coin', // USDC
   '0xdac17f958d2ee523a2206206994597c13d831ec7': 'tether', // USDT
   '0x2260fac5e5542a773aa44fbcfedf7c193bc2c599': 'wrapped-bitcoin',
   '0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0': 'staked-ether', // wstETH
