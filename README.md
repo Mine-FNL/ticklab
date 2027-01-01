@@ -10,6 +10,8 @@
 [![Node](https://img.shields.io/badge/node-20%2B-339933)](./package.json)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
 [![North-Star](https://img.shields.io/badge/north_star-1.55pp_median_err_2026--09--17-ff007a)](./NORTH_STAR_REPORT.md)
+[![Release](https://img.shields.io/github/v/release/Mine-FNL/ticklab)](https://github.com/Mine-FNL/ticklab/releases/latest)
+[![Docs](https://img.shields.io/badge/docs-site-blue)](https://mine-fnl.github.io/ticklab/)
 
 **Live demo → [univ3-strategy-lab-psi.vercel.app](https://univ3-strategy-lab-psi.vercel.app)**
 
