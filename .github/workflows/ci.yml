@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    name: lint + typecheck + test + build
+    name: lint + typecheck + test + coverage + build
     runs-on: [self-hosted, ticklab-ci]
     timeout-minutes: 15
 
@@ -38,6 +38,11 @@ jobs:
 
       - name: Test
         run: npm test
+
+      - name: Coverage
+        # Fails the build when the thresholds in vitest.config.ts are not met,
+        # so coverage cannot silently regress.
+        run: npm run test:coverage
 
       - name: Build
         run: npx --no-install next build

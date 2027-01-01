@@ -16,6 +16,12 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       include: ['lib/**/*.ts'],
+      thresholds: {
+        statements: 97,
+        lines: 97,
+        functions: 95,
+        branches: 90,
+      },
     },
   },
   resolve: {
