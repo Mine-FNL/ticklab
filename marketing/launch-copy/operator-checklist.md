@@ -203,4 +203,4 @@ Without it: 15/18 pools validated, `npm run validate:northstar` still
 green, all other features ship normally. The 3 skipped pools show up in
 the `/validation` page with a clear "Covalent overlay available if you
 set COVALENT_API_KEY" message instead of a hard fail. The README and
-NORTH_STAR_REPORT.md are honest about this gap.
+docs/NORTH_STAR_REPORT.md are honest about this gap.

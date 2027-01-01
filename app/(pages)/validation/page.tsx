@@ -275,7 +275,7 @@ function Methodology() {
           </code>{' '}
           for the full methodology and{' '}
           <code className="bg-zinc-800 px-1 py-0.5 rounded text-zinc-300">
-            NORTH_STAR_REPORT.md
+            docs/NORTH_STAR_REPORT.md
           </code>{' '}
           for the cross-check against third-party LP simulators.
         </p>

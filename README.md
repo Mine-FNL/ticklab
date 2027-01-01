@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/typescript-strict-blue)](./tsconfig.json)
 [![Node](https://img.shields.io/badge/node-20%2B-339933)](./package.json)
 [![License](https://img.shields.io/badge/license-MIT-yellow)](./LICENSE)
-[![North-Star](https://img.shields.io/badge/north_star-1.55pp_median_err_2026--09--17-ff007a)](./NORTH_STAR_REPORT.md)
+[![North-Star](https://img.shields.io/badge/north_star-1.55pp_median_err_2026--09--17-ff007a)](./docs/NORTH_STAR_REPORT.md)
 [![Release](https://img.shields.io/github/v/release/Mine-FNL/ticklab)](https://github.com/Mine-FNL/ticklab/releases/latest)
 [![Docs](https://img.shields.io/badge/docs-site-blue)](https://mine-fnl.github.io/ticklab/)
 
@@ -153,7 +153,7 @@ Two things to know before relying on this:
    18 attempted, 15 scored, and ENS / SUSHI / PEPE still missing from DeFi Llama.
 2. **Relative error is unsolved.** 0/15 within ±20% on the published run. Closing it
    needs per-swap history (The Graph or Covalent GoldRush) — see
-   [`NORTH_STAR_REPORT.md`](./NORTH_STAR_REPORT.md) for the full gap analysis.
+   [`docs/NORTH_STAR_REPORT.md`](./docs/NORTH_STAR_REPORT.md) for the full gap analysis.
 
 The repo's own north-star target (80% of pool-days within ±20%) has **not** been reached.
 
@@ -180,7 +180,7 @@ Engines — simulation · backtest · risk · portfolio · V4 hooks
 Data — DeFi Llama · CoinGecko · Binance OHLC · public RPCs  (free, no keys)
     │
     ▼
-Validation harness  →  NORTH_STAR_REPORT.md  (ground-truth LP P&L)
+Validation harness  →  docs/NORTH_STAR_REPORT.md  (ground-truth LP P&L)
 ```
 
 ## Stack

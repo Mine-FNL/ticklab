@@ -18,7 +18,7 @@ What "production-grade" looks like in this build:
 
 The part I'm proudest of is the validation harness. `npm run validate:northstar` replays 18 real V3 pools against DeFi Llama per-pool daily fees and Binance OHLC, then prints sim vs realized 30-day cumulative return for each one. Latest run: **median absolute error 1.55 pp** (down from 7.91 pp — roughly a 6× improvement after fixing a 100× fee-tier basis-point bug and a cumulative-vs-annualized unit mismatch). 131 tests still green.
 
-I also shipped the failures. The relative-error north-star metric is 0/15, three pools skip on DeFi Llama coverage gaps, and the V3 in-range simulator has a stable-base convention that misbehaves on non-stable pairs. All called out by name in `NORTH_STAR_REPORT.md`.
+I also shipped the failures. The relative-error north-star metric is 0/15, three pools skip on DeFi Llama coverage gaps, and the V3 in-range simulator has a stable-base convention that misbehaves on non-stable pairs. All called out by name in `docs/NORTH_STAR_REPORT.md`.
 
 If you LP on V3 or build tooling on top of it, I'd value your look. The repo is here:
 

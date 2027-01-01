@@ -12,7 +12,7 @@
 2. **Andre Cronje** — `@andrecronje` — ~300k followers — **Solidly / Fantom / Sonic.** Why: cares about honest quantitative tooling and has shipped LP infra himself.
 3. **Tetranode** — `@Tetranode` — ~250k followers — **DeFi yield commentator.** Why: actively discusses LP strategy tradeoffs and would notice the validation-harness angle.
 4. **DeFi Dad** — `@DeFi_Dad` — ~250k followers — **DeFi education, large LP audience.** Why: his followers are exactly the "I got burned by LP projections" persona.
-5. **Cobie** — `@caborama` — ~1M followers — **DeFi commentary.** Why: rewards honest projects, would appreciate the failure callouts in NORTH_STAR_REPORT.md.
+5. **Cobie** — `@caborama` — ~1M followers — **DeFi commentary.** Why: rewards honest projects, would appreciate the failure callouts in docs/NORTH_STAR_REPORT.md.
 6. **Hasu** — `@hasufl` — ~250k followers — **Flashbots / DeFi research.** Why: cares about reproducible research methodology.
 7. **Tarun Chitra** — `@tarunchitra` — ~100k followers — **Gauntlet, AMM research.** Why: published concentrated-liquidity research and would recognize the methodology.
 8. **Tim Beiko** — `@TimBeiko` — ~300k followers — **Ethereum core / EIP process.** Why: cross-pollinates technical Ethereum with DeFi tooling.
@@ -69,6 +69,6 @@
 
 - **Personalize every message.** A 2-sentence opener about their last piece of work beats a generic "love what you do" every time.
 - **Lead with the validation harness, not the marketing pitch.** Most of these audiences can smell "project announcement" from a mile away.
-- **For academics: emphasize methodology.** The NORTH_STAR_REPORT.md and the `validate:northstar` script are the parts they care about.
+- **For academics: emphasize methodology.** The docs/NORTH_STAR_REPORT.md and the `validate:northstar` script are the parts they care about.
 - **For YouTubers: have a 90-second demo ready.** They won't read a README before filming.
 - **For newsletters: pitch the angle, not the project.** "An LP simulator that publishes its own error" is the angle. The project is the vehicle.

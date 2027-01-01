@@ -25,7 +25,7 @@ What's in the box:
 
 **The validation harness** is the differentiator. It's not a one-time claim — it's a script. `npm run validate:northstar` pulls per-pool daily fees from DeFi Llama and prices from Binance, replays each pool-day, and prints sim vs realized 30-day cumulative return. Latest run, 15 of 18 pools completed (3 skip on DeFi Llama coverage gaps for ENS/SUSHI/PEPE). Median absolute error: **1.55 pp**. Mean: 3.31 pp. Max: 13.16 pp. A 6× reduction from the prior round's 7.91 pp median after two real bugs got fixed (a 100× fee-tier basis-point mistake and an apples-to-oranges cumulative-vs-annualized comparison).
 
-**Where I'm honest:** the relative-error metric (% within ±20% rel err) is 0/15 — it's the wrong metric for pools with near-zero ground-truth return, and the remaining gaps need per-swap data via Covalent / The Graph to close. The validation report (`NORTH_STAR_REPORT.md`) is in the repo, with the failures called out by name.
+**Where I'm honest:** the relative-error metric (% within ±20% rel err) is 0/15 — it's the wrong metric for pools with near-zero ground-truth return, and the remaining gaps need per-swap data via Covalent / The Graph to close. The validation report (`docs/NORTH_STAR_REPORT.md`) is in the repo, with the failures called out by name.
 
 Free, open-source, no API keys, no paid tier. Five chains supported: Ethereum, Arbitrum, Base, Optimism, Polygon.
 

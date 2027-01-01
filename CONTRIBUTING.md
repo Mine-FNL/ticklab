@@ -23,7 +23,7 @@ moving parts:
 The north-star metric is **median absolute error between the simulator
 and a ground-truth OHLC + daily-fee LP P&L replay across a fixed 30-day
 window**. Current value: **1.55 pp** on 15 V3 pools. See
-[`NORTH_STAR_REPORT.md`](./NORTH_STAR_REPORT.md) for the full breakdown.
+[`docs/NORTH_STAR_REPORT.md`](./docs/NORTH_STAR_REPORT.md) for the full breakdown.
 
 ## Local setup
 
@@ -96,7 +96,7 @@ absolute error stays within 2 pp of the last published number:
 npm run validate:northstar
 ```
 
-If the metric regresses, update `NORTH_STAR_REPORT.md` in the same PR
+If the metric regresses, update `docs/NORTH_STAR_REPORT.md` in the same PR
 with the new number, the regression explanation, and the path to
 recovery. A regressed metric with a transparent write-up is **better
 than** a hidden regression that ships green.

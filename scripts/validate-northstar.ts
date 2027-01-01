@@ -837,7 +837,7 @@ async function main() {
     if (!starReached) {
       console.error(`\n✗ CI FAIL: north star not reached (${(within5 / rows.length) * 100} < 80%).`);
       console.error('  Either the simulator regressed or upstream data quality changed.');
-      console.error('  Fix the regression or update NORTH_STAR_REPORT.md with the new numbers.');
+      console.error('  Fix the regression or update docs/NORTH_STAR_REPORT.md with the new numbers.');
       process.exit(1);
     }
   }

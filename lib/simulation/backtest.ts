@@ -276,7 +276,7 @@ export function runBacktest(params: BacktestParams): BacktestResult {
 //   default of 0.01 (1%) was a 10× over-projection for most real LP sizes
 //   and inflated simulator projections by an order of magnitude on
 //   mainstream pools (verified by `npm run validate:northstar`).
-//   See NORTH_STAR_REPORT.md → "Fee-share default" for the numbers.
+//   See docs/NORTH_STAR_REPORT.md → "Fee-share default" for the numbers.
       const dailyFeeRate = feeTier / 10000;
       const feeShare = 0.001; // Default 0.1% of pool — typical for a small LP.
       const dailyFees = dataPoint.volumeUSD * dailyFeeRate * feeShare;

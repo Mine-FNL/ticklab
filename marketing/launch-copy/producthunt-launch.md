@@ -22,7 +22,7 @@
 
 ## First Comment (Maker, 150-300 chars)
 
-> Hey — maker here. The thing I cared about most was honesty: shipping a validation harness (`npm run validate:northstar`) that measures the simulator's own accuracy against real DeFi Llama per-pool daily fees + Binance OHLC. Latest run: 1.55 pp median absolute error, down from 7.91 pp after a 100× fee-tier bug fix. Three pools skip on DeFi Llama coverage gaps; the relative-error north-star is 0/15 because it's the wrong metric for tiny-GT pools — all called out in NORTH_STAR_REPORT.md. Next up: per-swap data via Covalent/The Graph to close the remaining accuracy gaps.
+> Hey — maker here. The thing I cared about most was honesty: shipping a validation harness (`npm run validate:northstar`) that measures the simulator's own accuracy against real DeFi Llama per-pool daily fees + Binance OHLC. Latest run: 1.55 pp median absolute error, down from 7.91 pp after a 100× fee-tier bug fix. Three pools skip on DeFi Llama coverage gaps; the relative-error north-star is 0/15 because it's the wrong metric for tiny-GT pools — all called out in docs/NORTH_STAR_REPORT.md. Next up: per-swap data via Covalent/The Graph to close the remaining accuracy gaps.
 
 (297 chars)
 

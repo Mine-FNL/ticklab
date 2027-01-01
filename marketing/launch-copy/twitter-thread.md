@@ -16,6 +16,6 @@
 
 (6/n) Honest caveats: north-star metric (% within ±20% rel err) is 0/15. That metric is wrong for pools with near-zero GT return — the absolute error is the one that holds. 3 pools skip (ENS/SUSHI/PEPE) on DeFi Llama coverage gaps. V3 in-range has a stable-base convention that misbehaves on non-stable pairs.
 
-(7/n) This is the project I wanted to exist when I started LPing. Free, open-source, no paid tier, every claim is verifiable, every failure is named in NORTH_STAR_REPORT.md. If you've been burned by LP sims, look at the report before you look at the marketing.
+(7/n) This is the project I wanted to exist when I started LPing. Free, open-source, no paid tier, every claim is verifiable, every failure is named in docs/NORTH_STAR_REPORT.md. If you've been burned by LP sims, look at the report before you look at the marketing.
 
 (8/n) Repo + validation report: https://github.com/Mine-FNL/ticklab If you LP V3 or build on top of it, I'd take a star. If you spot a bug, open an issue — the harness will catch it.

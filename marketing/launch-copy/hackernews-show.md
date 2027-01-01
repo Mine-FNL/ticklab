@@ -20,7 +20,7 @@ What I think is interesting:
 - **6× accuracy improvement.** After this round's fixes (corrected fee-tier basis-point math, apples-to-apples cumulative return comparison), the median absolute error dropped from 7.91 pp to **1.55 pp** on a 30-day window across 15 of 18 pools. Mean 3.31 pp, max 13.2 pp.
 - **A16Z-grade engineering surface.** 17 API routes (including `/api/openapi.json` and Prometheus `/api/metrics`), 4 Playwright E2E specs, 131/131 unit tests green, a standalone TypeScript SDK at `packages/sdk/`, V3 in-range rebalancing and V4 hooks discovery.
 
-**Honest caveat.** The north-star metric — % of pool-days within ±20% relative error — is currently **0/15**. The absolute-error metric is the one to trust, and it passes. The relative metric is dominated by pools with near-zero GT cumulative return, and the remaining gaps are gated on per-swap data (Covalent / The Graph) and DeFi Llama coverage for ENS/SUSHI/PEPE. Read `NORTH_STAR_REPORT.md` for the full picture.
+**Honest caveat.** The north-star metric — % of pool-days within ±20% relative error — is currently **0/15**. The absolute-error metric is the one to trust, and it passes. The relative metric is dominated by pools with near-zero GT cumulative return, and the remaining gaps are gated on per-swap data (Covalent / The Graph) and DeFi Llama coverage for ENS/SUSHI/PEPE. Read `docs/NORTH_STAR_REPORT.md` for the full picture.
 
 Repo: https://github.com/Mine-FNL/ticklab
 

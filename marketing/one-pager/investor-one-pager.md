@@ -70,7 +70,7 @@ platform for V3 and V4. Three things make it different:
 | Coverage (V3 pools)           | **15 / 18** free, **18 / 18** with Covalent |
 | API routes                    | 33 |
 | Marketing assets shipped      | Hero clips × 4, explainers × 4, infographics × 2, whitepaper, 4 tweet threads, 2 articles, one-pager |
-| Documentation surface         | README, CONTRIBUTING, SECURITY, COC, NORTH_STAR_REPORT, CHANGELOG, /validation |
+| Documentation surface         | README, CONTRIBUTING, SECURITY, COC, docs/NORTH_STAR_REPORT, CHANGELOG, /validation |
 
 ## Market
 
@@ -107,7 +107,7 @@ institutional LPs.
 Solo founder/engineer. Background building LP infrastructure for
 small funds (DeFi desk tooling) and contributing to public DeFi
 data sources. The north-star harness methodology and the median
-abs error reduction are documented in [`NORTH_STAR_REPORT.md`](../../NORTH_STAR_REPORT.md).
+abs error reduction are documented in [`docs/NORTH_STAR_REPORT.md`](../../docs/NORTH_STAR_REPORT.md).
 
 ## Ask
 
